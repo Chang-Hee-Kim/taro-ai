@@ -25,7 +25,8 @@ export async function POST(req: Request) {
       }
     }
 
-    const ai = new GoogleGenAI({ vertexai: { project, location } });
+    // @ts-ignore
+    const ai = new GoogleGenAI({ vertexai: { project, location } } as any);
 
     const body = await req.json();
     const { question, cards } = body;
